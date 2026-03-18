@@ -1,0 +1,80 @@
+// pages/student/WorkExperience.scss
+.work-experience {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .experience-form {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    input,
+    textarea {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+
+      &:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--text);
+    }
+  }
+
+  .experiences-list {
+    display: grid;
+    gap: 16px;
+
+    .experience-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text);
+        margin: 0 0 8px 0;
+      }
+
+      p {
+        margin: 4px 0;
+        color: var(--muted);
+        font-size: 14px;
+
+        &:first-of-type {
+          color: var(--text);
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}

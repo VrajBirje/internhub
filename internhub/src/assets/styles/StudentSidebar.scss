@@ -1,0 +1,358 @@
+// components/student/StudentSidebar.scss
+.student-sidebar {
+  width: 260px;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+
+  // Tablet responsive
+  @media (max-width: 1024px) {
+    width: 240px;
+  }
+
+  // Mobile responsive - overlay behavior
+  @media (max-width: 768px) {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 280px; // Slightly wider on mobile for better touch targets
+    height: calc(100vh - 60px);
+    transform: translateX(-100%);
+    z-index: 90;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  // Small mobile responsive
+  @media (max-width: 480px) {
+    width: 260px; // Full width on very small screens
+  }
+
+  .sidebar-overlay {
+    @media (max-width: 768px) {
+      position: fixed;
+      top: 60px;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 85;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+
+      &.visible {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+
+  .sidebar-header {
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--border);
+
+    // Responsive padding
+    @media (max-width: 1024px) {
+      padding: 20px 18px;
+    }
+
+    @media (max-width: 768px) {
+      padding: 20px 16px;
+    }
+
+    @media (max-width: 480px) {
+      padding: 16px 12px;
+    }
+
+    .student-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      // Responsive gap
+      @media (max-width: 480px) {
+        gap: 8px;
+      }
+
+      .student-avatar {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        // Responsive avatar size
+        @media (max-width: 1024px) {
+          width: 44px;
+          height: 44px;
+        }
+
+        @media (max-width: 480px) {
+          width: 40px;
+          height: 40px;
+        }
+
+        svg {
+          color: white;
+
+          // Responsive icon size
+          @media (max-width: 480px) {
+            width: 20px;
+            height: 20px;
+          }
+        }
+      }
+
+      .student-details {
+        h3 {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--text);
+          margin: 0 0 4px 0;
+
+          // Responsive font size
+          @media (max-width: 1024px) {
+            font-size: 15px;
+          }
+
+          @media (max-width: 480px) {
+            font-size: 14px;
+          }
+        }
+
+        small {
+          color: var(--muted);
+          font-size: 12px;
+
+          // Responsive font size
+          @media (max-width: 480px) {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: 20px 0;
+    overflow-y: auto;
+
+    // Responsive padding
+    @media (max-width: 1024px) {
+      padding: 16px 0;
+    }
+
+    @media (max-width: 768px) {
+      padding: 12px 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 20px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.2s;
+      position: relative;
+
+      // Responsive padding and gap
+      @media (max-width: 1024px) {
+        padding: 11px 18px;
+        gap: 10px;
+      }
+
+      @media (max-width: 768px) {
+        padding: 14px 16px; // Slightly larger for touch targets
+        gap: 12px;
+      }
+
+      @media (max-width: 480px) {
+        padding: 12px 12px;
+        gap: 10px;
+      }
+
+      &:hover {
+        background: var(--input-bg);
+        color: var(--primary-dark);
+
+        .nav-icon {
+          color: var(--primary-dark);
+        }
+      }
+
+      &.active {
+        background: rgba(var(--primary-rgb), 0.1);
+        color: var(--primary-dark);
+        font-weight: 500;
+
+        .nav-icon {
+          color: var(--primary-dark);
+        }
+
+        .active-indicator {
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 4px;
+          height: 24px;
+          background: var(--primary);
+          border-radius: 0 4px 4px 0;
+
+          // Responsive indicator size
+          @media (max-width: 480px) {
+            height: 20px;
+          }
+        }
+      }
+
+      .nav-icon {
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--muted);
+        transition: color 0.2s;
+        flex-shrink: 0;
+
+        // Responsive icon size
+        @media (max-width: 480px) {
+          width: 18px;
+          height: 18px;
+        }
+      }
+
+      .nav-label {
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        // Responsive font size
+        @media (max-width: 1024px) {
+          font-size: 13px;
+        }
+
+        @media (max-width: 480px) {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+
+  .sidebar-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border);
+
+    // Responsive padding
+    @media (max-width: 1024px) {
+      padding: 18px;
+    }
+
+    @media (max-width: 768px) {
+      padding: 16px;
+    }
+
+    @media (max-width: 480px) {
+      padding: 12px;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: var(--input-bg);
+      border-radius: 8px;
+
+      // Responsive padding and gap
+      @media (max-width: 768px) {
+        gap: 10px;
+        padding: 10px;
+      }
+
+      @media (max-width: 480px) {
+        gap: 8px;
+        padding: 8px;
+      }
+
+      .profile-avatar {
+        width: 36px;
+        height: 36px;
+        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        // Responsive avatar size
+        @media (max-width: 480px) {
+          width: 32px;
+          height: 32px;
+        }
+
+        svg {
+          color: white;
+          width: 18px;
+          height: 18px;
+
+          // Responsive icon size
+          @media (max-width: 480px) {
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+
+      .profile-info {
+        min-width: 0; // Allow text to shrink
+        flex: 1;
+
+        strong {
+          display: block;
+          font-size: 14px;
+          font-weight: 500;
+          color: var(--text);
+          margin-bottom: 2px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+
+          // Responsive font size
+          @media (max-width: 768px) {
+            font-size: 13px;
+          }
+
+          @media (max-width: 480px) {
+            font-size: 12px;
+          }
+        }
+
+        small {
+          font-size: 12px;
+          color: var(--muted);
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+
+          // Responsive font size
+          @media (max-width: 480px) {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+  }
+}

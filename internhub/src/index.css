@@ -1,0 +1,160 @@
+:root {
+  /* Color palette */
+  --primary: #66CDAA;
+  --primary-dark: #20B2AA;
+  --primary-rgb: 102, 205, 170;
+  --primary-dark-rgb: 32, 178, 170;
+
+  --white: #ffffff;
+  --muted: #6b7280;
+  --bg: #ffffff;
+  --text: #213547;
+  --input-bg: #f9fafb;
+  --border: #d1d5db;
+
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* force light mode so inputs don't turn white text */
+  color-scheme: light;
+  color: var(--text);
+  background-color: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+}
+
+/* Generic form styles used everywhere */
+
+.anyinput-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.anyinput-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.anyinput-field label {
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.anyinput-field input,
+.anyinput-field select,
+.anyinput-field textarea {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  font-size: 14px;
+  outline: none;
+  color: var(--text);
+  transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.anyinput-field input::placeholder,
+.anyinput-field textarea::placeholder {
+  color: var(--muted);
+}
+
+.anyinput-field input:focus,
+.anyinput-field select:focus,
+.anyinput-field textarea:focus {
+  background: var(--white);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(102, 205, 170, 0.25);
+}
+
+.anyinput-field small {
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* helper text colors */
+.hint-text {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.error-text {
+  font-size: 11px;
+  color: #dc2626;
+  margin-top: 4px;
+}
+
+/* Buttons */
+
+.any-button {
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: var(--primary);
+  color: var(--white);
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.1s ease,
+    box-shadow 0.2s ease;
+  box-shadow: 0 10px 25px rgba(102, 205, 170, 0.35);
+}
+
+.any-button:hover {
+  background: var(--primary-dark);
+}
+
+.any-button:active {
+  transform: scale(0.98);
+}
+
+.outline-button {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--primary-dark);
+  color: var(--primary-dark);
+  background: var(--white);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease,
+    border-color 0.16s ease, transform 0.16s ease;
+}
+
+.outline-button:hover {
+  background: #ecfdf5;
+  transform: translateY(-1px);
+}
+
+/* ensure all inputs use visible text color globally */
+input,
+select,
+textarea {
+  color: var(--text);
+  background-color: var(--input-bg);
+}

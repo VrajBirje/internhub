@@ -1,0 +1,24 @@
+// layouts/AdminLayout.scss
+.admin-layout {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
+    
+    .admin-layout-container {
+      display: flex;
+      min-height: calc(100vh - 70px);
+      
+      @media (max-width: 768px) {
+        flex-direction: column;
+      }
+    }
+    
+    .admin-main-content {
+      flex: 1;
+      padding: 24px;
+      overflow-y: auto;
+      
+      @media (max-width: 768px) {
+        padding: 16px;
+      }
+    }
+  }

@@ -1,0 +1,467 @@
+// pages/company/InternshipDetailPage.scss
+.internship-detail-page {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .loading-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 400px;
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+    }
+
+    .error-state {
+        text-align: center;
+        padding: 80px 20px;
+
+        svg {
+            color: #dc2626;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0 0 12px 0;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 16px;
+            margin: 0 0 32px 0;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 500;
+            transition: all 0.3s;
+
+            &:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(var(--primary-rgb), 0.3);
+            }
+        }
+    }
+
+    .detail-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+
+            &:hover {
+                color: var(--primary);
+            }
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+
+            @media (max-width: 768px) {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .action-btn {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                padding: 10px 20px;
+                border-radius: var(--radius-md);
+                font-size: 14px;
+                font-weight: 500;
+                text-decoration: none;
+                cursor: pointer;
+                border: none;
+                transition: all 0.2s;
+
+                @media (max-width: 768px) {
+                    flex: 1;
+                    justify-content: center;
+                }
+
+                &.applications {
+                    background: rgba(59, 130, 246, 0.1);
+                    color: #3b82f6;
+                    border: 1px solid rgba(59, 130, 246, 0.2);
+
+                    &:hover {
+                        background: rgba(59, 130, 246, 0.2);
+                    }
+                }
+
+                &.edit {
+                    background: rgba(245, 158, 11, 0.1);
+                    color: #d97706;
+                    border: 1px solid rgba(245, 158, 11, 0.2);
+
+                    &:hover {
+                        background: rgba(245, 158, 11, 0.2);
+                    }
+                }
+
+                &.delete {
+                    background: rgba(239, 68, 68, 0.1);
+                    color: #dc2626;
+                    border: 1px solid rgba(239, 68, 68, 0.2);
+
+                    &:hover {
+                        background: rgba(239, 68, 68, 0.2);
+                    }
+                }
+            }
+        }
+    }
+
+    .internship-detail-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+
+        .detail-header-info {
+            padding: 32px;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.05) 0%, rgba(var(--primary-rgb), 0.02) 100%);
+
+            .title-section {
+                margin-bottom: 24px;
+
+                h1 {
+                    font-size: 32px;
+                    font-weight: 700;
+                    color: var(--text);
+                    margin: 0 0 16px 0;
+                    line-height: 1.2;
+
+                    @media (max-width: 768px) {
+                        font-size: 24px;
+                    }
+                }
+
+                .status-badges {
+                    display: flex;
+                    gap: 8px;
+
+                    .status-badge {
+                        padding: 6px 12px;
+                        border-radius: 20px;
+                        font-size: 14px;
+                        font-weight: 500;
+
+                        &.active {
+                            background: rgba(34, 197, 94, 0.1);
+                            color: #16a34a;
+                            border: 1px solid rgba(34, 197, 94, 0.2);
+                        }
+
+                        &.inactive {
+                            background: rgba(107, 114, 128, 0.1);
+                            color: var(--muted);
+                            border: 1px solid rgba(107, 114, 128, 0.2);
+                        }
+
+                        &.approval-pending {
+                            background: rgba(245, 158, 11, 0.1);
+                            color: #d97706;
+                            border: 1px solid rgba(245, 158, 11, 0.2);
+                        }
+
+                        &.approval-approved {
+                            background: rgba(34, 197, 94, 0.1);
+                            color: #16a34a;
+                            border: 1px solid rgba(34, 197, 94, 0.2);
+                        }
+
+                        &.approval-rejected {
+                            background: rgba(239, 68, 68, 0.1);
+                            color: #dc2626;
+                            border: 1px solid rgba(239, 68, 68, 0.2);
+                        }
+                    }
+                }
+            }
+
+            .meta-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 16px;
+
+                .meta-item {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding: 16px;
+                    background: var(--white);
+                    border: 1px solid var(--border);
+                    border-radius: var(--radius-md);
+                    transition: all 0.2s;
+
+                    &:hover {
+                        border-color: var(--primary);
+                        transform: translateY(-2px);
+                        box-shadow: var(--shadow-sm);
+                    }
+
+                    svg {
+                        color: var(--primary);
+                        flex-shrink: 0;
+                    }
+
+                    .meta-label {
+                        display: block;
+                        font-size: 12px;
+                        color: var(--muted);
+                        margin-bottom: 4px;
+                    }
+
+                    .meta-value {
+                        display: block;
+                        font-size: 14px;
+                        font-weight: 500;
+                        color: var(--text);
+
+                        &.stipend {
+                            color: #16a34a;
+                        }
+
+                        &.deadline {
+                            color: #dc2626;
+                            font-weight: 600;
+                        }
+                    }
+                }
+            }
+        }
+
+        .detail-sections {
+            padding: 32px;
+
+            .detail-section {
+                margin-bottom: 32px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                h2 {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    font-size: 20px;
+                    font-weight: 600;
+                    color: var(--text);
+                    margin: 0 0 20px 0;
+                    padding-bottom: 12px;
+                    border-bottom: 1px solid var(--border);
+
+                    .section-icon {
+                        font-size: 24px;
+                    }
+                }
+
+                .section-content {
+                    .description {
+                        color: var(--text);
+                        line-height: 1.8;
+                        font-size: 16px;
+                    }
+
+                    .responsibilities-list,
+                    .perks-list {
+                        list-style: none;
+                        padding: 0;
+                        margin: 0;
+
+                        li {
+                            padding: 8px 0;
+                            padding-left: 24px;
+                            position: relative;
+                            color: var(--text);
+
+                            &::before {
+                                content: '•';
+                                position: absolute;
+                                left: 0;
+                                color: var(--primary);
+                                font-weight: bold;
+                            }
+                        }
+                    }
+
+                    .skills-container {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 8px;
+
+                        .skill-tag {
+                            background: rgba(var(--primary-rgb), 0.1);
+                            color: var(--primary-dark);
+                            padding: 8px 16px;
+                            border-radius: 20px;
+                            font-size: 14px;
+                            font-weight: 500;
+                        }
+                    }
+
+                    .questions-container {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 16px;
+
+                        .question-card {
+                            background: var(--input-bg);
+                            border: 1px solid var(--border);
+                            border-radius: var(--radius-md);
+                            padding: 20px;
+
+                            .question-header {
+                                display: flex;
+                                align-items: flex-start;
+                                justify-content: space-between;
+                                margin-bottom: 12px;
+
+                                @media (max-width: 768px) {
+                                    flex-direction: column;
+                                    gap: 8px;
+                                }
+
+                                h4 {
+                                    font-size: 16px;
+                                    font-weight: 600;
+                                    color: var(--text);
+                                    margin: 0;
+                                    flex: 1;
+                                }
+
+                                .question-meta {
+                                    display: flex;
+                                    gap: 8px;
+
+                                    .question-type {
+                                        background: var(--white);
+                                        color: var(--muted);
+                                        padding: 4px 8px;
+                                        border-radius: 4px;
+                                        font-size: 12px;
+                                        font-weight: 500;
+                                    }
+
+                                    .required-badge {
+                                        background: rgba(239, 68, 68, 0.1);
+                                        color: #dc2626;
+                                        padding: 4px 8px;
+                                        border-radius: 4px;
+                                        font-size: 12px;
+                                        font-weight: 500;
+                                    }
+                                }
+                            }
+
+                            .question-options {
+                                margin-top: 12px;
+                                padding-top: 12px;
+                                border-top: 1px solid var(--border);
+
+                                .options-label {
+                                    font-size: 14px;
+                                    color: var(--muted);
+                                    margin: 0 0 8px 0;
+                                }
+
+                                .options-list {
+                                    display: flex;
+                                    flex-wrap: wrap;
+                                    gap: 8px;
+
+                                    .option-tag {
+                                        background: var(--white);
+                                        color: var(--text);
+                                        padding: 6px 12px;
+                                        border-radius: 4px;
+                                        font-size: 13px;
+                                        border: 1px solid var(--border);
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    .metrics-grid {
+                        display: grid;
+                        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                        gap: 16px;
+
+                        .metric-card {
+                            background: linear-gradient(135deg, rgba(var(--primary-rgb), 0.05) 0%, rgba(var(--primary-rgb), 0.02) 100%);
+                            border: 1px solid var(--border);
+                            border-radius: var(--radius-lg);
+                            padding: 24px;
+                            text-align: center;
+
+                            .metric-value {
+                                font-size: 32px;
+                                font-weight: 700;
+                                color: var(--primary);
+                                margin-bottom: 8px;
+                                line-height: 1;
+                            }
+
+                            .metric-label {
+                                font-size: 14px;
+                                color: var(--muted);
+                                font-weight: 500;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

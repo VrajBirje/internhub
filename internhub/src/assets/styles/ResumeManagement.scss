@@ -1,0 +1,86 @@
+// pages/student/ResumeManagement.scss
+.resume-management {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .upload-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+
+    input {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 12px;
+
+      &:focus {
+        outline: none;
+        border-color: var(--primary);
+      }
+    }
+  }
+
+  .resumes-list {
+    display: grid;
+    gap: 16px;
+
+    .resume-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .resume-info {
+        flex: 1;
+
+        p {
+          margin: 4px 0;
+          color: var(--muted);
+          font-size: 14px;
+
+          &:first-child {
+            color: var(--text);
+            font-weight: 500;
+          }
+        }
+      }
+
+      .resume-actions {
+        display: flex;
+        gap: 8px;
+
+        a {
+          color: var(--primary);
+          text-decoration: none;
+          font-size: 14px;
+          font-weight: 500;
+
+          &:hover {
+            text-decoration: underline;
+          }
+        }
+      }
+    }
+  }
+}

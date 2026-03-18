@@ -1,0 +1,36 @@
+// layouts/StudentLayout.scss
+.student-layout {
+  min-height: 100vh;
+  background: var(--bg);
+
+  .student-layout-container {
+    display: flex;
+    min-height: calc(100vh - 60px);
+
+    // Mobile responsive
+    @media (max-width: 768px) {
+      flex-direction: column;
+    }
+  }
+
+  .student-main-content {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+
+    // Tablet responsive
+    @media (max-width: 1024px) {
+      padding: 20px;
+    }
+
+    // Mobile responsive
+    @media (max-width: 768px) {
+      padding: 16px;
+    }
+
+    // Small mobile responsive
+    @media (max-width: 480px) {
+      padding: 12px;
+    }
+  }
+}

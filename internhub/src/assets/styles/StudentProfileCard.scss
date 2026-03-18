@@ -1,0 +1,22 @@
+// components/StudentProfileCard.scss
+.student-profile-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  margin-top: 20px;
+
+  h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 8px 0;
+  }
+
+  p {
+    color: var(--muted);
+    margin: 4px 0;
+    font-size: 14px;
+  }
+}

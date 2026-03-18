@@ -1,0 +1,83 @@
+.resume-wrapper {
+    background: #f4f6f8;
+    padding: 24px;
+  }
+  
+  .resume-actions {
+    text-align: right;
+    margin-bottom: 16px;
+  
+    .download-btn {
+      padding: 10px 18px;
+      border-radius: 20px;
+      border: none;
+      background: #1e40af;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  }
+  
+  .resume-container {
+    background: #fff;
+    width: 210mm;
+    min-height: 297mm;
+    padding: 24mm;
+    margin: auto;
+    font-family: "Arial", sans-serif;
+    color: #000;
+  }
+  
+  .resume-header {
+    text-align: center;
+    margin-bottom: 16px;
+  
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+  
+    p {
+      font-size: 12px;
+    }
+  }
+  
+  .resume-section {
+    margin-bottom: 14px;
+  
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid #000;
+      margin-bottom: 6px;
+    }
+  }
+  
+  .resume-item {
+    font-size: 12px;
+    margin-bottom: 8px;
+  
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+  
+    em {
+      font-style: italic;
+    }
+  
+    .tech-stack {
+      font-size: 11px;
+    }
+  }
+  
+  .skill-list {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  
+  .page-break {
+    page-break-before: always;
+  }
+  

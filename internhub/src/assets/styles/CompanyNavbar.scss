@@ -1,0 +1,227 @@
+// layouts/CompanyNavbar.scss
+.company-navbar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 0 24px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    
+    @media (max-width: 768px) {
+      padding: 0 16px;
+    }
+    
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      
+      .menu-toggle {
+        background: none;
+        border: none;
+        color: var(--muted);
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 6px;
+        transition: all 0.2s;
+        
+        &:hover {
+          background: var(--input-bg);
+          color: var(--text);
+        }
+        
+        @media (min-width: 1024px) {
+          display: none;
+        }
+      }
+      
+      .navbar-brand {
+        text-decoration: none;
+        color: var(--text);
+        
+        .brand-logo {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          
+          .logo-icon {
+            font-size: 24px;
+          }
+          
+          .brand-text {
+            font-weight: 600;
+            font-size: 18px;
+            color: var(--primary-dark);
+            
+            @media (max-width: 768px) {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+    
+    .navbar-right {
+      .navbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        
+        .notification-btn {
+          position: relative;
+          background: none;
+          border: none;
+          color: var(--muted);
+          cursor: pointer;
+          padding: 8px;
+          border-radius: 6px;
+          transition: all 0.2s;
+          
+          &:hover {
+            background: var(--input-bg);
+            color: var(--text);
+          }
+          
+          .notification-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #ef4444;
+            color: white;
+            font-size: 10px;
+            font-weight: 600;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          }
+        }
+        
+        .user-dropdown {
+          position: relative;
+          
+          .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            
+            &:hover {
+              transform: scale(1.05);
+            }
+            
+            .avatar-initial {
+              color: white;
+              font-weight: 600;
+              font-size: 16px;
+            }
+          }
+          
+          .dropdown-content {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 280px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s;
+            z-index: 1000;
+            
+            .user-dropdown:hover & {
+              opacity: 1;
+              visibility: visible;
+              transform: translateY(0);
+            }
+            
+            .user-info {
+              padding: 20px;
+              border-bottom: 1px solid var(--border);
+              
+              strong {
+                display: block;
+                color: var(--text);
+                font-size: 16px;
+                margin-bottom: 4px;
+              }
+              
+              small {
+                color: var(--muted);
+                font-size: 14px;
+                display: block;
+                margin-bottom: 8px;
+              }
+              
+              .user-badge {
+                display: inline-block;
+                background: var(--primary);
+                color: white;
+                font-size: 12px;
+                font-weight: 500;
+                padding: 2px 8px;
+                border-radius: 4px;
+              }
+            }
+            
+            .dropdown-menu {
+              padding: 8px 0;
+              
+              .dropdown-item {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                width: 100%;
+                padding: 12px 20px;
+                background: none;
+                border: none;
+                text-align: left;
+                color: var(--text);
+                text-decoration: none;
+                cursor: pointer;
+                transition: all 0.2s;
+                font-size: 14px;
+                
+                &:hover {
+                  background: var(--input-bg);
+                }
+                
+                .item-icon {
+                  font-size: 16px;
+                }
+                
+                &.logout {
+                  color: #ef4444;
+                  
+                  &:hover {
+                    background: #fee2e2;
+                  }
+                }
+              }
+              
+              .dropdown-divider {
+                height: 1px;
+                background: var(--border);
+                margin: 8px 0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }

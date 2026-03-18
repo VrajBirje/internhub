@@ -1,0 +1,279 @@
+.applications-received-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Inter', sans-serif;
+    color: #334155;
+
+    .header-section {
+        margin-bottom: 2rem;
+        
+        .title-area {
+            h1 {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                font-size: 1.75rem;
+                color: #0f172a;
+                margin: 0 0 0.5rem 0;
+                font-weight: 700;
+            }
+            
+            p {
+                color: #64748b;
+                margin: 0;
+                font-size: 1.05rem;
+            }
+        }
+    }
+
+    .metrics-bar {
+        display: flex;
+        gap: 2rem;
+        background: white;
+        padding: 1.5rem 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        border: 1px solid #e2e8f0;
+        margin-bottom: 2rem;
+
+        .metric {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            
+            span {
+                font-size: 0.85rem;
+                color: #64748b;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+                font-weight: 600;
+            }
+            
+            strong {
+                font-size: 1.5rem;
+                color: #0f172a;
+                font-weight: 700;
+            }
+        }
+    }
+
+    .filters-section {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+
+        .search-box, .status-filter {
+            display: flex;
+            align-items: center;
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 0 1rem;
+            height: 48px;
+            transition: all 0.2s;
+            
+            &:focus-within {
+                border-color: #3b82f6;
+                box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+            }
+
+            .icon {
+                color: #64748b;
+                margin-right: 0.75rem;
+            }
+
+            input, select {
+                border: none;
+                background: transparent;
+                height: 100%;
+                width: 100%;
+                font-size: 0.95rem;
+                color: #1e293b;
+                outline: none;
+            }
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .status-filter {
+            min-width: 200px;
+            select { cursor: pointer; }
+        }
+    }
+
+    .applications-list {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+
+        .loading-state, .error-state, .empty-state {
+            padding: 4rem 2rem;
+            text-align: center;
+            color: #64748b;
+        }
+        
+        .empty-state {
+            svg { color: #cbd5e1; margin-bottom: 1rem; }
+            h3 { color: #1e293b; margin: 0 0 0.5rem 0; font-size: 1.25rem; }
+            p { margin: 0; }
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            
+            .applications-table {
+                width: 100%;
+                border-collapse: collapse;
+                text-align: left;
+                
+                th {
+                    background: #f8fafc;
+                    padding: 1rem 1.5rem;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: #475569;
+                    text-transform: uppercase;
+                    letter-spacing: 0.05em;
+                    border-bottom: 1px solid #e2e8f0;
+                }
+                
+                td {
+                    padding: 1.25rem 1.5rem;
+                    border-bottom: 1px solid #f1f5f9;
+                    vertical-align: middle;
+                }
+                
+                tr:last-child td {
+                    border-bottom: none;
+                }
+                
+                tr:hover {
+                    background: #f8fafc;
+                }
+
+                .candidate-info {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    
+                    .avatar {
+                        width: 40px;
+                        height: 40px;
+                        border-radius: 50%;
+                        background: #eff6ff;
+                        color: #3b82f6;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        font-weight: 600;
+                        font-size: 0.9rem;
+                    }
+                    
+                    .details {
+                        display: flex;
+                        flex-direction: column;
+                        
+                        strong {
+                            color: #0f172a;
+                            font-size: 0.95rem;
+                        }
+                        
+                        .college {
+                            color: #64748b;
+                            font-size: 0.85rem;
+                        }
+                    }
+                }
+
+                .internship-info {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    color: #334155;
+                    font-weight: 500;
+                    font-size: 0.95rem;
+
+                    svg { color: #64748b; }
+                }
+
+                .status-badge {
+                    padding: 0.35rem 0.75rem;
+                    border-radius: 999px;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    display: inline-block;
+
+                    &.status-applied { background: #eff6ff; color: #3b82f6; }
+                    &.status-review { background: #fef9c3; color: #ca8a04; }
+                    &.status-shortlisted { background: #ffedd5; color: #ea580c; }
+                    &.status-interview { background: #e0e7ff; color: #4f46e5; }
+                    &.status-accepted { background: #dcfce7; color: #16a34a; }
+                    &.status-rejected { background: #fee2e2; color: #dc2626; }
+                    &.status-withdrawn { background: #f1f5f9; color: #64748b; }
+                }
+
+                .review-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 0.5rem;
+                    background: white;
+                    border: 1px solid #e2e8f0;
+                    color: #3b82f6;
+                    padding: 0.5rem 1rem;
+                    border-radius: 6px;
+                    font-weight: 500;
+                    font-size: 0.9rem;
+                    cursor: pointer;
+                    transition: all 0.2s;
+                    
+                    &:hover {
+                        background: #eff6ff;
+                        border-color: #bfdbfe;
+                    }
+                }
+            }
+        }
+    }
+
+    .pagination {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        background: white;
+        border-top: 1px solid #e2e8f0;
+
+        .pagination-btn {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            color: #334155;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+
+            &:hover:not(:disabled) {
+                background: #f8fafc;
+            }
+            
+            &:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        }
+
+        .page-indicator {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+    }
+}

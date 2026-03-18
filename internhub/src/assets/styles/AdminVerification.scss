@@ -1,0 +1,572 @@
+// pages/admin/AdminVerification.scss
+.admin-verification {
+    max-width: 1400px;
+    margin: 0 auto;
+
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .header-content {
+            h1 {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                font-size: 28px;
+                font-weight: 700;
+                color: var(--text);
+                margin: 0 0 8px 0;
+
+                @media (max-width: 768px) {
+                    font-size: 24px;
+                }
+            }
+
+            p {
+                color: var(--muted);
+                font-size: 16px;
+                margin: 0;
+            }
+        }
+
+        .header-stats {
+            .stat-card {
+                background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                text-align: center;
+
+                .stat-value {
+                    display: block;
+                    font-size: 32px;
+                    font-weight: 700;
+                    margin-bottom: 4px;
+                }
+
+                .stat-label {
+                    font-size: 14px;
+                    opacity: 0.9;
+                }
+            }
+        }
+    }
+
+    .loading-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px;
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+
+        svg {
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text);
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 16px;
+            margin: 0;
+        }
+    }
+
+    .verification-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 20px;
+        margin-bottom: 32px;
+
+        @media (max-width: 768px) {
+            grid-template-columns: 1fr;
+        }
+
+        .verification-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+
+            &:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+
+            .card-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                margin-bottom: 16px;
+
+                .company-basic {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+
+                    .company-logo {
+                        width: 48px;
+                        height: 48px;
+                        border-radius: 8px;
+                        object-fit: cover;
+                    }
+
+                    .company-logo-placeholder {
+                        width: 48px;
+                        height: 48px;
+                        background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+                        border-radius: 8px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        svg {
+                            color: white;
+                        }
+                    }
+
+                    .company-info {
+                        h3 {
+                            font-size: 16px;
+                            font-weight: 600;
+                            color: var(--text);
+                            margin: 0 0 4px 0;
+                            line-height: 1.3;
+                        }
+
+                        .company-meta {
+                            display: flex;
+                            gap: 8px;
+
+                            .industry,
+                            .size {
+                                font-size: 12px;
+                                color: var(--muted);
+                                padding: 2px 6px;
+                                background: var(--input-bg);
+                                border-radius: 4px;
+                            }
+                        }
+                    }
+                }
+
+                .status-badge {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 4px;
+                    padding: 4px 8px;
+                    border-radius: 4px;
+                    font-size: 12px;
+                    font-weight: 500;
+
+                    &.pending {
+                        background: rgba(245, 158, 11, 0.1);
+                        color: #d97706;
+                    }
+
+                    svg {
+                        width: 12px;
+                        height: 12px;
+                    }
+                }
+            }
+
+            .card-body {
+                .contact-info {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+                    margin-bottom: 12px;
+
+                    .contact-item {
+                        display: flex;
+                        align-items: center;
+                        gap: 8px;
+                        font-size: 13px;
+                        color: var(--text);
+
+                        svg {
+                            width: 14px;
+                            height: 14px;
+                            color: var(--muted);
+                            flex-shrink: 0;
+                        }
+                    }
+                }
+
+                .company-description {
+                    margin-bottom: 12px;
+
+                    p {
+                        font-size: 14px;
+                        color: var(--text);
+                        line-height: 1.5;
+                        margin: 0;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                        overflow: hidden;
+                    }
+                }
+
+                .company-address {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    margin-bottom: 12px;
+                    font-size: 13px;
+                    color: var(--text);
+
+                    svg {
+                        width: 14px;
+                        height: 14px;
+                        color: var(--muted);
+                        flex-shrink: 0;
+                    }
+                }
+
+                .submission-info {
+                    display: flex;
+                    justify-content: space-between;
+                    font-size: 12px;
+                    color: var(--muted);
+                }
+            }
+
+            .card-footer {
+                display: flex;
+                gap: 8px;
+                margin-top: 20px;
+
+                .action-btn {
+                    flex: 1;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 6px;
+                    padding: 8px 12px;
+                    border-radius: 6px;
+                    font-size: 13px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    border: none;
+                    transition: all 0.2s;
+
+                    &.view {
+                        background: rgba(59, 130, 246, 0.1);
+                        color: #3b82f6;
+
+                        &:hover {
+                            background: rgba(59, 130, 246, 0.2);
+                        }
+                    }
+
+                    &.verify {
+                        background: rgba(34, 197, 94, 0.1);
+                        color: #16a34a;
+
+                        &:hover {
+                            background: rgba(34, 197, 94, 0.2);
+                        }
+                    }
+
+                    &.reject {
+                        background: rgba(239, 68, 68, 0.1);
+                        color: #dc2626;
+
+                        &:hover {
+                            background: rgba(239, 68, 68, 0.2);
+                        }
+                    }
+
+                    svg {
+                        width: 14px;
+                        height: 14px;
+                    }
+                }
+            }
+        }
+    }
+
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+
+            &.large {
+                max-width: 800px;
+            }
+
+            .modal-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 20px;
+                border-bottom: 1px solid var(--border);
+
+                h3 {
+                    font-size: 18px;
+                    font-weight: 600;
+                    color: var(--text);
+                    margin: 0;
+                }
+
+                .modal-close {
+                    background: none;
+                    border: none;
+                    color: var(--muted);
+                    cursor: pointer;
+                    padding: 4px;
+
+                    &:hover {
+                        color: var(--text);
+                    }
+                }
+            }
+
+            .modal-body {
+                padding: 20px;
+
+                .company-details {
+                    .detail-section {
+                        margin-bottom: 24px;
+
+                        &:last-child {
+                            margin-bottom: 0;
+                        }
+
+                        h4 {
+                            font-size: 16px;
+                            font-weight: 600;
+                            color: var(--text);
+                            margin: 0 0 16px 0;
+                            padding-bottom: 8px;
+                            border-bottom: 1px solid var(--border);
+                        }
+
+                        .detail-grid {
+                            display: grid;
+                            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                            gap: 12px;
+
+                            .detail-item {
+                                strong {
+                                    display: block;
+                                    font-size: 13px;
+                                    color: var(--muted);
+                                    margin-bottom: 4px;
+                                }
+
+                                span,
+                                a {
+                                    font-size: 14px;
+                                    color: var(--text);
+                                    word-break: break-all;
+                                }
+
+                                a {
+                                    color: var(--primary);
+                                    text-decoration: none;
+
+                                    &:hover {
+                                        text-decoration: underline;
+                                    }
+                                }
+                            }
+                        }
+
+                        p {
+                            font-size: 14px;
+                            color: var(--text);
+                            line-height: 1.5;
+                            margin: 0;
+                        }
+
+                        .addresses-list,
+                        .contacts-list {
+
+                            .address-item,
+                            .contact-item {
+                                background: var(--input-bg);
+                                border-radius: 8px;
+                                padding: 12px;
+                                margin-bottom: 12px;
+
+                                &:last-child {
+                                    margin-bottom: 0;
+                                }
+
+                                h5 {
+                                    font-size: 14px;
+                                    font-weight: 600;
+                                    color: var(--text);
+                                    margin: 0 0 8px 0;
+                                }
+
+                                p {
+                                    font-size: 13px;
+                                    color: var(--text);
+                                    margin: 0 0 4px 0;
+                                }
+
+                                .contact-details {
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 4px;
+                                    margin-top: 8px;
+
+                                    span {
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 6px;
+                                        font-size: 13px;
+                                        color: var(--text);
+
+                                        svg {
+                                            width: 12px;
+                                            height: 12px;
+                                            color: var(--muted);
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                p {
+                    color: var(--text);
+                    margin: 0 0 16px 0;
+                }
+
+                textarea {
+                    width: 100%;
+                    padding: 12px;
+                    border: 1px solid var(--border);
+                    border-radius: 8px;
+                    font-size: 14px;
+                    color: var(--text);
+                    resize: vertical;
+
+                    &:focus {
+                        outline: none;
+                        border-color: var(--primary);
+                    }
+                }
+            }
+
+            .modal-footer {
+                display: flex;
+                justify-content: flex-end;
+                gap: 12px;
+                padding: 20px;
+                border-top: 1px solid var(--border);
+
+                .btn-cancel {
+                    padding: 10px 20px;
+                    border: 1px solid var(--border);
+                    background: var(--white);
+                    color: var(--text);
+                    border-radius: 8px;
+                    font-size: 14px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    transition: all 0.2s;
+
+                    &:hover {
+                        background: var(--input-bg);
+                    }
+                }
+
+                .btn-verify,
+                .btn-reject {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    font-size: 14px;
+                    font-weight: 500;
+                    cursor: pointer;
+                    border: none;
+                    transition: all 0.2s;
+                }
+
+                .btn-verify {
+                    background: var(--primary);
+                    color: white;
+
+                    &:hover {
+                        background: var(--primary-dark);
+                    }
+                }
+
+                .btn-reject {
+                    background: #dc2626;
+                    color: white;
+                    border: 1px solid #dc2626;
+
+                    &:hover {
+                        background: #b91c1c;
+                    }
+                }
+            }
+        }
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

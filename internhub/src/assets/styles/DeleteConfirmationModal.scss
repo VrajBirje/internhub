@@ -1,0 +1,70 @@
+// components/company/modals/DeleteConfirmationModal.scss
+.delete-modal {
+    text-align: center;
+    padding: 40px;
+    max-width: 400px;
+  
+    .modal-icon {
+      color: #f59e0b;
+      margin-bottom: 20px;
+      
+      svg {
+        stroke-width: 1.5;
+      }
+    }
+  
+    h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 12px 0;
+    }
+  
+    p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 0 0 32px 0;
+    }
+  
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+  
+      button {
+        padding: 10px 24px;
+        border-radius: var(--radius-md);
+        font-weight: 500;
+        font-size: 14px;
+        cursor: pointer;
+        transition: all 0.2s;
+        min-width: 100px;
+  
+        &:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+  
+        &.btn-cancel {
+          background: var(--input-bg);
+          color: var(--muted);
+          border: 1px solid var(--border);
+  
+          &:hover:not(:disabled) {
+            background: var(--border);
+          }
+        }
+  
+        &.btn-delete {
+          background: #dc2626;
+          color: white;
+          border: none;
+  
+          &:hover:not(:disabled) {
+            background: #b91c1c;
+          }
+        }
+      }
+    }
+  }

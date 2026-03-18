@@ -1,0 +1,232 @@
+.internship-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  color: #334155;
+
+  .detail-loading, .detail-error, .detail-not-found {
+    text-align: center;
+    padding: 4rem;
+    font-size: 1.25rem;
+    color: #64748b;
+  }
+  .detail-error { color: #ef4444; }
+
+  .back-button {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 0;
+    margin-bottom: 2rem;
+    transition: color 0.2s;
+
+    &:hover {
+      color: #3b82f6;
+      text-decoration: underline;
+    }
+  }
+
+  .detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 2rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+
+    .header-main {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+
+      .company-logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid #e2e8f0;
+        background: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        img { width: 100%; height: 100%; object-fit: cover; }
+        .placeholder-logo { font-size: 2rem; font-weight: 700; color: #64748b; }
+      }
+
+      .title-group {
+        h1 {
+          font-size: 2rem;
+          color: #0f172a;
+          margin: 0 0 0.5rem 0;
+          font-weight: 700;
+        }
+        .company-name {
+          font-size: 1.125rem;
+          color: #475569;
+          margin: 0;
+          font-weight: 500;
+        }
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 1rem;
+
+      button {
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .apply-btn {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        &:hover { background: #2563eb; }
+      }
+
+      .save-btn {
+        background: white;
+        color: #3b82f6;
+        border: 1px solid #3b82f6;
+        &:hover { background: #f0fdf4; border-color: #22c55e; color: #22c55e; }
+      }
+    }
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+    }
+
+    .main-content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+
+      .detail-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+
+        h2 {
+          font-size: 1.25rem;
+          color: #1e293b;
+          margin: 0 0 1rem 0;
+          font-weight: 600;
+        }
+
+        p {
+          line-height: 1.6;
+          margin: 0;
+          color: #475569;
+          white-space: pre-wrap;
+        }
+
+        .list-items {
+          margin: 0;
+          padding-left: 1.5rem;
+          color: #475569;
+          
+          li {
+            margin-bottom: 0.5rem;
+            line-height: 1.5;
+            &::marker { color: #3b82f6; }
+          }
+        }
+
+        .skills-container {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+
+          .skill-tag {
+            background: #f1f5f9;
+            color: #334155;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid #e2e8f0;
+          }
+        }
+      }
+    }
+
+    .side-content {
+      .info-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        border: 1px solid #e2e8f0;
+        position: sticky;
+        top: 2rem;
+
+        h3 {
+          font-size: 1.25rem;
+          color: #1e293b;
+          margin: 0 0 1.5rem 0;
+          font-weight: 600;
+        }
+
+        .info-row {
+          display: flex;
+          align-items: flex-start;
+          gap: 1rem;
+          margin-bottom: 1.5rem;
+          &:last-child { margin-bottom: 0; }
+
+          .icon {
+            font-size: 1.25rem;
+            background: #f8f9fa;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+          }
+
+          .info-text {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+
+            strong {
+              font-size: 0.85rem;
+              color: #64748b;
+              text-transform: uppercase;
+              letter-spacing: 0.5px;
+            }
+
+            span {
+              font-size: 1rem;
+              color: #1e293b;
+              font-weight: 500;
+            }
+          }
+        }
+      }
+    }
+  }
+}
